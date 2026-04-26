@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Jatra</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="loginPage" class="page">
+  <div class="card">
+    <h1>Jatra 🇧🇩</h1>
+    <input type="text" id="userInput" placeholder="Email or Phone">
+    <input type="password" id="password" placeholder="Password">
+    <button onclick="login()">Login</button>
+  </div>
+</div>
+
+<!-- HOME -->
+<div id="homePage" class="page">
+  <div class="card">
+    <h2>Select Transport</h2>
+    <button onclick="showSection('bus')">Bus</button>
+    <button onclick="showSection('train')">Train</button>
+    <button onclick="showSection('flight')">Flight</button>
+    <button onclick="loadHistory()">My Tickets</button>
+  </div>
+</div>
+
+<!-- BUS -->
+<div id="busSection" class="page">
+  <div class="card">
+    <h2>Bus Booking</h2>
+
+    <select id="busFrom"></select>
+    <select id="busTo"></select>
+
+    <select id="busName"></select>
+
+    <select id="busClass">
+      <option value="600">Chair Coach (600 tk)</option>
+      <option value="1800">AC (1800 tk)</option>
+    </select>
+
+    <button onclick="generateBusSeats()">Select Seat</button>
+    <div id="busSeats"></div>
+  </div>
+</div>
+
+<!-- TRAIN -->
+<div id="trainSection" class="page">
+  <div class="card">
+    <h2>Train Booking</h2>
+
+    <select id="trainFrom"></select>
+    <select id="trainTo" onchange="loadTrainNames()"></select>
+
+    <select id="trainName"></select>
+
+    <select id="trainClass">
+      <option value="600">Non AC</option>
+      <option value="1200">AC</option>
+    </select>
+
+    <button onclick="generateTrainSeats()">Select Seat</button>
+    <div id="trainSeats"></div>
+  </div>
+</div>
+
+<!-- FLIGHT -->
+<div id="flightSection" class="page">
+  <div class="card">
+    <h2>Flight Booking</h2>
+
+    <select id="flightFrom"></select>
+    <select id="flightTo"></select>
+
+    <select id="flightName">
+      <option>Air Astra</option>
+      <option>NovoAir</option>
+      <option>US Bangla</option>
+    </select>
+
+    <input type="number" id="passengers" min="1" max="4" placeholder="1-4 passengers">
+
+    <button onclick="confirmFlight()">Continue</button>
+  </div>
+</div>
+
+<!-- PAYMENT -->
+<div id="paymentPage" class="page">
+  <div class="card">
+    <h2>Payment</h2>
+    <select id="paymentMethod">
+      <option>bKash</option>
+      <option>Nagad</option>
+      <option>Rocket</option>
+      <option>Upay</option>
+      <option>Visa</option>
+    </select>
+    <input type="text" id="paymentNumber" placeholder="Account Number">
+    <button onclick="processPayment()">Pay</button>
+  </div>
+</div>
+
+<!-- FINAL -->
+<div id="finalPage" class="page">
+  <div class="card">
+    <h2>Confirm Info</h2>
+    <input type="text" id="name" placeholder="Your Name">
+    <input type="text" id="phone" placeholder="Phone Number">
+    <button onclick="generateReceipt()">Finish</button>
+  </div>
+</div>
+
+<!-- RECEIPT -->
+<div id="receiptPage" class="page">
+  <div class="card">
+    <h2>Receipt</h2>
+    <div id="receipt"></div>
+    <button onclick="window.print()">Download PDF</button>
+  </div>
+</div>
+
+<!-- HISTORY -->
+<div id="historyPage" class="page">
+  <div class="card">
+    <h2>My Tickets</h2>
+    <div id="history"></div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

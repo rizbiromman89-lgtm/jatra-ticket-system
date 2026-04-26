@@ -1,0 +1,52 @@
+body {
+  font-family: Arial;
+  text-align: center;
+  background: linear-gradient(270deg, red, green, blue, orange, purple, cyan, yellow);
+  background-size: 1400% 1400%;
+  animation: rainbow 12s ease infinite;
+  color: white;
+}
+
+@keyframes rainbow {
+  0%{background-position:0%}
+  50%{background-position:100%}
+  100%{background-position:0%}
+}
+
+.page { display: none; padding: 20px; }
+
+.card {
+  background: rgba(0,0,0,0.8);
+  padding: 20px;
+  border-radius: 15px;
+  max-width: 420px;
+  margin: auto;
+  box-shadow: 0 0 25px yellow;
+}
+
+input, select {
+  width: 90%;
+  padding: 10px;
+  margin: 10px;
+}
+
+button {
+  padding: 10px;
+  margin: 10px;
+  background: orange;
+  border: none;
+  cursor: pointer;
+}
+
+.seat {
+  display: inline-block;
+  width: 40px;
+  margin: 5px;
+  padding: 10px;
+  background: white;
+  color: black;
+  cursor: pointer;
+}
+
+.train { background: blue; color: white; }
+.selected { background: red; color: white; }
